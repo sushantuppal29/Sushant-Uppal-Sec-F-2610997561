@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grading System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+    .container { background: white; padding: 24px; max-width: 420px; border-radius: 6px; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; background: #1b3a5c; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .error { color: #b00020; font-weight: bold; }
+    .result { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Grading System</h1>
+
+    <label for="studentName">Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <label for="marks">Marks (out of 100):</label>
+    <input type="number" id="marks" placeholder="Enter marks">
+
+    <button onclick="calculateGrade()">Calculate Grade</button>
+
+    <p id="errorMessage" class="error"></p>
+
+    <div class="result">
+      <p id="displayName"></p>
+      <p id="displayMarks"></p>
+      <p id="displayGrade"></p>
+    </div>
+  </div>
+
+  <script>
+    function calculateGrade() {
+      const studentName = document.getElementById("studentName").value.trim();
+      const marksText = document.getElementById("marks").value;
+      const studentMarks = Number(marksText);
+
+      const errorMessage = document.getElementById("errorMessage");
+      const displayName = document.getElementById("displayName");
+      const displayMarks = document.getElementById("displayMarks");
+      const displayGrade = document.getElementById("displayGrade");
+
+      errorMessage.textContent = "";
+      displayName.textContent = "";
+      displayMarks.textContent = "";
+      displayGrade.textContent = "";
+
+      if (studentName === "") {
+        errorMessage.textContent = "Please enter the student's name.";
+        return;
+      }
+
+      if (marksText === "") {
+        errorMessage.textContent = "Please enter the marks.";
+        return;
+      }
+
+      if (studentMarks < 0 || studentMarks > 100) {
+        errorMessage.textContent = "Invalid marks! Marks must be between 0 and 100.";
+        return;
+      }
+
+      let grade;
+      if (studentMarks >= 90) {
+        grade = "A+";
+      } else if (studentMarks >= 80) {
+        grade = "A";
+      } else if (studentMarks >= 70) {
+        grade = "B";
+      } else if (studentMarks >= 60) {
+        grade = "C";
+      } else if (studentMarks >= 40) {
+        grade = "D";
+      } else {
+        grade = "Fail";
+      }
+
+      displayName.textContent = "Student Name: " + studentName;
+      displayMarks.textContent = "Marks Obtained: " + studentMarks + " / 100";
+      displayGrade.textContent = "Grade: " + grade;
+    }
+  </script>
+</body>
+</html>

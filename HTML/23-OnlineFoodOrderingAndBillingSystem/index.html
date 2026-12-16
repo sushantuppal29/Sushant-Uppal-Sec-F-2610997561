@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Food Ordering and Billing System</title>
+</head>
+<body>
+  <h1>Online Food Ordering and Billing System</h1>
+  <p>Answer the pop-up boxes. Press <b>F12</b> and open the <b>Console</b> tab to see the console.log results.</p>
+
+  <script>
+    const foodMenu = [
+      { itemId: 1, itemName: "Veg Burger",      price: 120, isAvailable: true },
+      { itemId: 2, itemName: "Paneer Pizza",    price: 250, isAvailable: true },
+      { itemId: 3, itemName: "Chicken Biryani", price: 220, isAvailable: true },
+      { itemId: 4, itemName: "Masala Dosa",     price: 90,  isAvailable: false },
+      { itemId: 5, itemName: "French Fries",    price: 80,  isAvailable: true },
+      { itemId: 6, itemName: "Chole Bhature",   price: 150, isAvailable: true }
+    ];
+    console.log("Task 1: Food Menu", foodMenu);
+
+    // Task 2: Data types
+    const itemCount = 6;                               
+    const restaurantName = "Spice Bistro";             
+    const isOpen = true;                             
+    const couponCode = null;                            
+    let specialOffer;                                
+    const restaurantInfo = { city: "Chandigarh" };      
+    const categories = ["Starters", "Main Course", "Desserts"];
+
+    console.log("Task 2: Data types");
+    console.log("Number:", itemCount, "| typeof:", typeof itemCount);
+    console.log("String:", restaurantName, "| typeof:", typeof restaurantName);
+    console.log("Boolean:", isOpen, "| typeof:", typeof isOpen);
+    console.log("Null:", couponCode, "| typeof:", typeof couponCode);
+    console.log("Undefined:", specialOffer, "| typeof:", typeof specialOffer);
+    console.log("Object:", restaurantInfo, "| typeof:", typeof restaurantInfo);
+    console.log("Array:", categories, "| typeof:", typeof categories);
+
+    const customerName = prompt("Enter your name:");
+    const quantity = Number(prompt("Enter the quantity of food items you want:"));
+
+    const isRegisteredMember = confirm("Are you a registered member of the restaurant?\nOK = Yes, Cancel = No");
+
+    const enteredId = Number(prompt("Enter the Item ID of the food you want to order (1, 2, 3, 5 or 6):"));
+    const selectedItem = foodMenu.find(item => item.itemId === enteredId);
+    console.log("Task 5: Selected item details:", selectedItem);
+
+    const availableItems = foodMenu.filter(item => item.isAvailable);
+    const availableNames = availableItems.map(item => item.itemName);
+    console.log("Task 6: Names of available items:", availableNames);
+
+    const cheapItems = foodMenu.filter(item => item.price < 200);
+    console.log("Task 7: Items priced below 200:", cheapItems);
+
+    console.log("Task 8: Name and price of available items:");
+    availableItems.forEach(item => {
+      console.log(`${item.itemName} - Rs. ${item.price}`);
+    });
+
+    const totalMenuValue = foodMenu.reduce((sum, item) => sum + item.price, 0);
+    console.log("Task 9: Total value of all menu items: Rs. " + totalMenuValue);
+
+    let totalAmount = 0;
+    totalAmount += selectedItem.price * quantity;
+    console.log("Task 10: Total order amount: Rs. " + totalAmount);
+
+    const isBigOrder = totalAmount >= 500;
+    const isMemberAndBigOrder = isRegisteredMember && isBigOrder;
+    console.log("Task 11: Registered member?", isRegisteredMember);
+    console.log("Task 11: Order of Rs. 500 or more?", isBigOrder);
+    console.log("Task 11: Registered member AND order of Rs. 500 or more?", isMemberAndBigOrder);
+
+    const discountRate = totalAmount >= 500 ? (isRegisteredMember ? 0.15 : 0.05) : 0;
+    const discountAmount = totalAmount * discountRate;
+
+    let finalPayable = totalAmount;
+    finalPayable -= discountAmount;
+
+    alert(`BILLING SUMMARY
+Customer Name: ${customerName}
+Food Item: ${selectedItem.itemName}
+Quantity: ${quantity}
+Total Amount: Rs. ${totalAmount.toFixed(2)}
+Discount Received: Rs. ${discountAmount.toFixed(2)}
+Final Payable Amount: Rs. ${finalPayable.toFixed(2)}`);
+
+    console.log("--- Task 14: Array utility results ---");
+    console.log("find() result:", selectedItem);
+    console.log("map() result:", availableNames);
+    console.log("filter() result (below 200):", cheapItems);
+    console.log("reduce() result (menu total):", totalMenuValue);
+  </script>
+</body>
+</html>

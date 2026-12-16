@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Store Billing System</title>
+</head>
+<body>
+  <h2>Shopping Store Billing System</h2>
+  <p>Follow the prompts. Press F12 and open the Console tab to see the data type demo.</p>
+
+  <script>
+    var demoNumber = 2500;                      
+    var demoString = "Demo Customer";              
+    var demoBoolean = true;                      
+    var demoNull = null;                           
+    var demoUndefined;                               
+    var demoObject = { storeName: "City Mart", location: "Main Market" };
+    var demoArray = ["Rice", "Milk", "Soap"];               
+
+    console.log("Number:", demoNumber, "| type:", typeof demoNumber);
+    console.log("String:", demoString, "| type:", typeof demoString);
+    console.log("Boolean:", demoBoolean, "| type:", typeof demoBoolean);
+    console.log("Null:", demoNull, "| type:", typeof demoNull); 
+    console.log("Undefined:", demoUndefined, "| type:", typeof demoUndefined);
+    console.log("Object:", demoObject, "| type:", typeof demoObject);
+    console.log("Array:", demoArray, "| type:", typeof demoArray, "| length:", demoArray.length);
+
+    var customerName;           
+    var purchaseAmount;       
+    var isPremiumMember;     
+    var membershipStatus;  
+    var discountAmount = 0;     
+    var finalPayableAmount = 0;  
+
+    customerName = prompt("Enter customer name:");
+    var purchaseInput = prompt("Enter purchase amount (₹):"); 
+    purchaseAmount = Number(purchaseInput);                  
+
+    if (customerName === null || customerName.trim() === "" ||
+        purchaseInput === null || isNaN(purchaseAmount) || purchaseAmount <= 0) {
+
+      alert("Invalid input! Please refresh the page and enter a valid name and amount.");
+
+    } else {
+
+      customerName = customerName.trim(); 
+
+      isPremiumMember = confirm("Is this customer a premium member?\nOK = Yes    Cancel = No");
+
+      var isBigPurchase = purchaseAmount >= 2000;
+
+      var isPremiumAndBig = isPremiumMember && isBigPurchase; 
+
+      var discountPercent = isPremiumAndBig ? 20 : (isBigPurchase ? 10 : 0);
+
+      membershipStatus = isPremiumMember ? "Premium" : "Regular";
+
+      var discountRate = discountPercent / 100;       
+      discountAmount = purchaseAmount * discountRate;   
+
+      finalPayableAmount = purchaseAmount;     
+      finalPayableAmount -= discountAmount;         
+
+      alert(
+        "===== BILLING SUMMARY =====\n" +
+        "Customer Name   : " + customerName + "\n" +
+        "Purchase Amount : ₹" + purchaseAmount.toFixed(2) + "\n" +
+        "Membership      : " + membershipStatus + "\n" +
+        "Discount        : " + discountPercent + "% (₹" + discountAmount.toFixed(2) + ")\n" +
+        "Final Payable   : ₹" + finalPayableAmount.toFixed(2)
+      );
+    }
+  </script>
+</body>
+</html>

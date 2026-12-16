@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sushant Uppal | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#home" class="logo">Sushant Uppal</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">My Work</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <p class="hello">Hello, I am</p>
+        <h1>Sushant Uppal</h1>
+        <p class="tagline">Freelance Web Developer | Building clean, responsive websites</p>
+        <a href="#work" class="btn">Explore My Work</a>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <img class="about-img" src="" alt="Sushant Uppal">
+            <div class="about-text">
+                <p>I am a first-year BCA student specialising in Artificial Intelligence and Machine Learning at Chitkara University, Punjab.</p>
+                <p><strong>Interests:</strong> Web Development, Python, Machine Learning, Cybersecurity.</p>
+                <p><strong>Goal:</strong> To become a skilled software developer, build useful products, and deliver quality work to clients.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section light-bg">
+        <h2 class="section-title">My Services</h2>
+        <div class="services-row">
+
+            <div class="service-card">
+                <span class="service-icon">01</span>
+                <h3>Web Development</h3>
+                <p>Responsive websites built with HTML, CSS and JavaScript.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">02</span>
+                <h3>Graphic Designing</h3>
+                <p>Eye-catching posters, logos and social media graphics.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">03</span>
+                <h3>UI/UX Designing</h3>
+                <p>Simple, user-friendly layouts for websites and mobile apps.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="work" class="section">
+        <h2 class="section-title">My Work</h2>
+        <div class="work-row">
+
+            <div class="project-card">
+                <img src="https://placehold.co/400x250?text=College+Website" alt="College Website">
+                <div class="project-info">
+                    <h3>College Website</h3>
+                    <p>A multi-page website using HTML frames with a header, navigation, content and footer.</p>
+                    <a href="#" class="btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://placehold.co/400x250?text=Shopping+Page" alt="Online Shopping Page">
+                <div class="project-info">
+                    <h3>Online Shopping Page</h3>
+                    <p>A product display page with six product cards, built using CSS Flexbox.</p>
+                    <a href="#" class="btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="https://placehold.co/400x250?text=Restaurant+Landing" alt="Restaurant Landing Page">
+                <div class="project-info">
+                    <h3>Restaurant Landing Page</h3>
+                    <p>A one-page site with a menu section, booking button and contact details.</p>
+                    <a href="#" class="btn">View Project</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="testimonials" class="section light-bg">
+        <h2 class="section-title">Client Testimonials</h2>
+        <div class="testimonial-row">
+
+            <div class="testimonial-card">
+                <p class="quote">"Sushant delivered our website on time. The design is clean and our customers find it easy to use."</p>
+                <h4 class="client-name">Rahul Mehta, Owner, Spice Corner Cafe</h4>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="quote">"Very professional and easy to work with. He explained every step and listened to our feedback."</p>
+                <h4 class="client-name">Priya Sharma, Founder, Bloom Boutique</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Contact Me</h2>
+        <form class="contact-form" onsubmit="alert('Thank you! Your message has been noted.'); return false;">
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Project enquiry" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sushant Uppal. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+        </div>
+    </footer>
+
+</body>
+</html>
